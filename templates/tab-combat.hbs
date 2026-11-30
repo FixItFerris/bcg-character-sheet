@@ -1,0 +1,191 @@
+<section data-tab-panel="combat" class="bcg-tab">
+  <div class="bcg-strip">
+    <div class="bcg-strip-row">
+      <div class="bcg-sbox bcg-energy-ctl">
+        <div class="lbl">Energy</div>
+        <div class="bcg-energy-line">
+          <button type="button" class="bcg-mini" data-action="adjustEnergy" data-delta="-1" title="Spend 1 Energy">&minus;</button>
+          <input type="number" class="bcg-big-num" name="info.energyCurrent" value="{{calc.energyCur}}"/>
+          <span class="max">/ {{calc.energyMax}}</span>
+          <button type="button" class="bcg-mini" data-action="adjustEnergy" data-delta="1" title="Regain 1 Energy">+</button>
+        </div>
+      </div>
+      <div class="bcg-sbox bcg-defense"><div class="lbl">Defense</div><div class="bcg-big-num">{{calc.defense}}</div></div>
+      <div class="bcg-bars {{#if (bcgEq damageOrder "up")}}l2r{{/if}}">
+      {{#each calc.layers as |t|}}
+        <div class="bcg-bar {{#if t.dead}}dead{{/if}} {{#if t.empty}}empty{{/if}}" title="Layer {{t.n}}{{#if t.maimLabel}} - maimed: {{t.maimLabel}}{{/if}}">
+          <div class="bcg-bar-top"><span>LAYER {{t.n}}{{#if t.maimLabel}} &middot; {{t.maimLabel}}{{/if}}</span><b>{{t.cur}} / {{t.max}}</b></div>
+          <span class="track"><span class="fill" style="width:{{t.pct}}%"></span></span>
+        </div>
+      {{/each}}
+      </div>
+    </div>
+    <div class="bcg-reset">
+      <button type="button" data-action="resetEnergy" class="energy">Reset Energy</button>
+      <button type="button" data-action="applyDamage">Apply Damage</button>
+      <button type="button" data-action="healDamage" class="energy">Heal Damage</button>
+      <button type="button" data-action="toggleIgnoreMaim" class="energy">{{#if ignoreMaim}}Stop Ignoring Maiming{{else}}Ignore Maiming{{/if}}</button>
+      <button type="button" data-action="resetHP" data-keep-maims="false">Reset HP &amp; Maims</button>
+    </div>
+    {{#if ignoreMaim}}<p class="hint bcg-ignore-note">Maiming is being ignored until the beginning of your next turn{{#if ignoreMaim.reason}}: <i>{{ignoreMaim.reason}}</i>{{/if}}</p>{{/if}}
+  </div>
+
+  <h2>Weapons</h2>
+  <div class="bcg-wgrid bcg-whead"><span></span><span>Name</span><span>Range</span><span>Energy</span><span>Keywords</span><span>Location</span><span>Boosted</span></div>
+  <div class="bcg-wlist">
+  {{#each weaponItems as |w|}}
+    <div class="bcg-wgrid bcg-wrow {{#if w.expended}}expended{{/if}} {{#if w.maimedNow}}maimed{{/if}} {{#if w.boosted}}boosted{{/if}}">
+      <button type="button" class="bcg-roll-btn" data-action="rollWeapon" data-item-id="{{w.id}}" {{#if w.expended}}disabled title="Expended - reload first"{{else}}{{#if w.maimedNow}}disabled title="Maimed - can't be used"{{/if}}{{/if}}>&#127922; Roll</button>
+      <div class="bcg-wname"><span class="bcg-wname-line"><b>{{w.displayName}}</b>{{#if w.maimedNow}} <span class="bcg-maimed-tag">MAIMED</span>{{/if}}{{#if w.expended}} <span class="bcg-expended">EXPENDED</span> <button type="button" class="bcg-reload" data-action="reloadWeapon" data-item-id="{{w.id}}">Reload</button>{{/if}}</span>{{#if w.subName}}<span class="bcg-real-name">{{w.subName}}</span>{{/if}}</div>
+      <span class="bcg-wcell">{{w.rangeLabel}}</span>
+      <span class="bcg-wcell">{{#if w.energyTotal}}<span class="bcg-chip-en">{{w.energyTotal}} EN</span>{{#if w.boosted}} <small class="muted">boosted</small>{{/if}}{{else}}<span class="muted">free</span>{{/if}}</span>
+      <div class="bcg-wmeta"><span class="bcg-wmeta-line">{{w.keywordLabels}}</span><div class="bcg-wmeta-full">{{w.keywordLabels}}</div></div>
+      <span class="bcg-wcell">{{w.areaLabel}}</span>
+      <span class="bcg-wcell">{{#if w.isBeam}}<input type="checkbox" data-action="toggleBoosted" data-item-id="{{w.id}}" {{#if w.boosted}}checked{{/if}} aria-label="Boosted"/>{{/if}}</span>
+    </div>
+  {{else}}<p class="hint">No weapons yet.</p>{{/each}}
+  </div>
+
+  <h2>Quick Effects</h2>
+  <div class="bcg-quick">
+    <div class="bcg-qcol">
+      <div class="bcg-qcol-title">External Upgrades</div>
+      {{#each quickExternal as |u|}}
+      <div class="bcg-qcard  {{#if u.maimedNow}}maimed{{/if}}">
+        <b class="bcg-qname">{{u.displayName}}{{#if u.subName}} <span class="bcg-real-name-inline">({{u.subName}})</span>{{/if}}{{#if u.maimedNow}} <span class="bcg-maimed-tag">MAIMED</span>{{/if}}</b>
+        <div class="bcg-qbtns">{{#each u.effects as |e|}}<button type="button" class="bcg-qbtn {{#if e.short}}short{{/if}}" data-action="useEffect" data-item-id="{{u.id}}" data-effect="{{e.n}}" {{#if u.maimedNow}}disabled title="Maimed"{{/if}}>Effect {{e.n}}: {{e.cost}}e</button>{{#if e.short}}{{#unless u.maimedNow}}<span class="bcg-need">need {{e.cost}}, have {{@root.calc.energyCur}}</span>{{/unless}}{{/if}}{{/each}}</div>
+      </div>
+      {{else}}<p class="hint">None.</p>{{/each}}
+    </div>
+    <div class="bcg-qcol">
+      <div class="bcg-qcol-title">Active Defenses</div>
+      {{#each quickAD as |u|}}
+      <div class="bcg-qcard ad {{#if u.maimedNow}}maimed{{/if}}">
+        <b class="bcg-qname">{{u.displayName}}{{#if u.subName}} <span class="bcg-real-name-inline">({{u.subName}})</span>{{/if}}{{#if u.maimedNow}} <span class="bcg-maimed-tag">MAIMED</span>{{/if}}</b>
+        <div class="bcg-qbtns">{{#each u.effects as |e|}}<button type="button" class="bcg-qbtn {{#if e.short}}short{{/if}}" data-action="useEffect" data-item-id="{{u.id}}" data-effect="{{e.n}}" {{#if u.maimedNow}}disabled title="Maimed"{{/if}}>Effect {{e.n}}: {{e.cost}}e</button>{{#if e.short}}{{#unless u.maimedNow}}<span class="bcg-need">need {{e.cost}}, have {{@root.calc.energyCur}}</span>{{/unless}}{{/if}}{{/each}}</div>
+      </div>
+      {{else}}<p class="hint">None.</p>{{/each}}
+    </div>
+  </div>
+
+  {{#if lastDamage}}
+  <div class="bcg-lastdmg">
+    <span><b>Last Damage Received:</b> {{lastDamage.damage}} &mdash; {{lastDamage.text}}{{#if lastDamage.overflow}} &middot; {{lastDamage.overflow}} overflow{{/if}}</span>
+    <button type="button" data-action="undoDamage" class="energy">Undo</button>
+  </div>
+  {{/if}}
+
+  <details class="bcg-fold" data-keep="layers">
+    <summary title="{{#if maimCount}}Maimed: {{maimSummary}}{{else}}No layers maimed{{/if}}">Layers &amp; Maims{{#if maimCount}} <span class="bcg-maim-sum">&middot; {{maimCount}} maimed: {{maimSummary}}</span>{{/if}}</summary>
+  <table class="bcg-thr">
+    <thead><tr><th>Current HP</th><th>Layer</th><th>Max HP</th><th>Maims</th><th>Maim Roll</th></tr></thead>
+    <tbody>
+    {{#each calc.layers as |t|}}
+      <tr class="{{#if t.dead}}dead{{/if}}">
+        <td class="cur"><input type="number" data-thr-field="cur" data-thr-index="{{t.i}}" value="{{t.cur}}"/></td>
+        <th>Layer {{t.n}}</th>
+        <td class="calc-cell">{{t.max}}</td>
+        <td><select data-thr-field="maim" data-thr-index="{{t.i}}">
+          {{#each t.maimOptions as |o|}}<option value="{{o.key}}" {{#if o.selected}}selected{{/if}}>{{o.label}}</option>{{/each}}
+        </select></td>
+        <td><a data-action="rollMaim" data-thr-index="{{t.i}}" class="roll" title="Roll to determine maimed area">&#127922;</a></td>
+      </tr>
+    {{/each}}
+    </tbody>
+  </table>
+    <div class="bcg-reset">
+      <button type="button" data-action="resetHP" data-keep-maims="true">Reset HP only</button>
+    </div>
+    <p class="hint">Max HP per layer: {{calc.layers.0.max}}. Current HP can also be changed with Apply Damage and Heal Damage.</p>
+  </details>
+
+  <details class="bcg-fold" data-keep="areas" data-default-open open>
+    <summary>External Areas</summary>
+  <div class="bcg-areas">
+  {{#each byArea as |a|}}
+    <div class="area {{#if a.maimed}}maimed{{/if}}">
+      <h3>{{a.label}} {{#if a.maimed}}<span class="bad">MAIMED</span>{{#if @root.ignoreMaim}} <em>(ignored)</em>{{/if}}{{/if}}</h3>
+      <ul>{{#each a.upgrades as |u|}}<li class="{{#unless @root.immuneUpgrades}}{{#unless u.cannotBeMaimed}}bcg-maimable{{/unless}}{{/unless}}">{{u.displayName}}{{#if u.subName}} <span class="bcg-real-name-inline">({{u.subName}})</span>{{/if}}{{#if (bcgEq u.subcategory "active-defense")}} <em>(AD)</em>{{/if}}</li>{{/each}}
+          {{#each a.weapons as |w|}}<li class="wpn {{#unless @root.immuneWeapons}}{{#unless w.cannotBeMaimed}}bcg-maimable{{/unless}}{{/unless}}">{{w.displayName}}{{#if w.subName}} <span class="bcg-real-name-inline">({{w.subName}})</span>{{/if}}</li>{{/each}}</ul>
+    </div>
+  {{/each}}
+  </div>
+  </details>
+
+  <h2>Active Defenses</h2>
+  <div class="bcg-chips">
+    {{#each activeDefenses as |u|}}<a class="bcg-chip-link" data-action="viewUpgradeInTab" data-item-id="{{u.id}}">{{u.displayName}}</a>{{else}}<span class="hint">None.</span>{{/each}}
+  </div>
+
+  <details class="bcg-fold" data-keep="upgrades">
+    <summary>All Upgrades</summary>
+  <div class="bcg-upgrade-grid">
+    <div class="bcg-upgrade-box">
+      <h3>Active Defenses</h3>
+      <ul class="bcg-ul">
+        {{#each activeDefenses as |u|}}
+        <li>
+          <a data-action="viewUpgradeInTab" data-item-id="{{u.id}}">{{u.displayName}}</a>{{#if u.subName}} <span class="bcg-real-name-inline">({{u.subName}})</span>{{/if}}
+          {{#if u.page}}<span class="bcg-upgrade-tag">p.{{u.page}}</span>{{/if}}
+          {{#if u.effectCost1}}<span class="bcg-upgrade-tag">EC1 {{u.effectCost1}}</span>{{/if}}
+          {{#if u.effectCost2}}<span class="bcg-upgrade-tag">EC2 {{u.effectCost2}}</span>{{/if}}
+        </li>
+        {{/each}}
+      </ul>
+    </div>
+    <div class="bcg-upgrade-box">
+      <h3>External</h3>
+      <ul class="bcg-ul">
+        {{#each externalUpgrades as |u|}}
+        <li>
+          <a data-action="viewUpgradeInTab" data-item-id="{{u.id}}">{{u.displayName}}</a>{{#if u.subName}} <span class="bcg-real-name-inline">({{u.subName}})</span>{{/if}}
+          {{#if u.page}}<span class="bcg-upgrade-tag">p.{{u.page}}</span>{{/if}}
+          {{#if u.effectCost1}}<span class="bcg-upgrade-tag">EC1 {{u.effectCost1}}</span>{{/if}}
+          {{#if u.effectCost2}}<span class="bcg-upgrade-tag">EC2 {{u.effectCost2}}</span>{{/if}}
+        </li>
+        {{/each}}
+      </ul>
+    </div>
+    <div class="bcg-upgrade-box">
+      <h3>Internal</h3>
+      <ul class="bcg-ul">
+        {{#each internal as |u|}}
+        <li>
+          <a data-action="viewUpgradeInTab" data-item-id="{{u.id}}">{{u.displayName}}</a>{{#if u.subName}} <span class="bcg-real-name-inline">({{u.subName}})</span>{{/if}}
+          {{#if u.page}}<span class="bcg-upgrade-tag">p.{{u.page}}</span>{{/if}}
+          {{#if u.effectCost1}}<span class="bcg-upgrade-tag">EC1 {{u.effectCost1}}</span>{{/if}}
+          {{#if u.effectCost2}}<span class="bcg-upgrade-tag">EC2 {{u.effectCost2}}</span>{{/if}}
+        </li>
+        {{/each}}
+      </ul>
+    </div>
+    <div class="bcg-upgrade-box">
+      <h3>Features</h3>
+      <ul class="bcg-ul">
+        {{#each feature as |u|}}
+        <li>
+          <a data-action="viewUpgradeInTab" data-item-id="{{u.id}}">{{u.displayName}}</a>{{#if u.subName}} <span class="bcg-real-name-inline">({{u.subName}})</span>{{/if}}
+          {{#if u.page}}<span class="bcg-upgrade-tag">p.{{u.page}}</span>{{/if}}
+          {{#if u.effectCost1}}<span class="bcg-upgrade-tag">EC1 {{u.effectCost1}}</span>{{/if}}
+          {{#if u.effectCost2}}<span class="bcg-upgrade-tag">EC2 {{u.effectCost2}}</span>{{/if}}
+        </li>
+        {{/each}}
+      </ul>
+    </div>
+    <div class="bcg-upgrade-box">
+      <h3>Separate</h3>
+      <ul class="bcg-ul">
+        {{#each separate as |u|}}
+        <li>
+          <a data-action="viewUpgradeInTab" data-item-id="{{u.id}}">{{u.displayName}}</a>{{#if u.subName}} <span class="bcg-real-name-inline">({{u.subName}})</span>{{/if}}
+          {{#if u.page}}<span class="bcg-upgrade-tag">p.{{u.page}}</span>{{/if}}
+          {{#if u.effectCost1}}<span class="bcg-upgrade-tag">EC1 {{u.effectCost1}}</span>{{/if}}
+          {{#if u.effectCost2}}<span class="bcg-upgrade-tag">EC2 {{u.effectCost2}}</span>{{/if}}
+        </li>
+        {{/each}}
+      </ul>
+    </div>
+  </div>
+
+  </details>
+</section>

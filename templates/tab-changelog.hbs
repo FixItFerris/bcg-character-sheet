@@ -1,0 +1,30 @@
+<section data-tab-panel="changelog" class="bcg-tab">
+  <div class="bcg-reset">
+    <button type="button" class="energy" data-action="importDefaultWeapons">Import Defaults</button>
+    <button type="button" class="energy" data-action="importDefaultPowers">Import Default Powers</button>
+    <button type="button" class="energy" data-action="runDefaultImport">Run Import Script</button>
+    <button type="button" data-action="clearChangelog" {{#unless changelog.length}}disabled{{/unless}}>Clear Changelog</button>
+    {{#if isGM}}<button type="button" data-action="wipeBcgData">Wipe BCG Data</button>{{/if}}
+  </div>
+  <p class="hint"><b>Import Defaults</b> adds the default weapons (CQC, Vulcans). <b>Import Default Powers</b> adds the six default Genre Powers. <b>Run Import Script</b> does both. All come from this module's compendium, and anything this mech already has is skipped, so they're safe to run again.{{#if isGM}} <b>Wipe BCG Data</b> (GM only) clears everything this module has saved on this sheet, for a clean start.{{/if}}</p>
+
+  <h2>Changelog</h2>
+  {{#if changelog.length}}
+  <table class="bcg-list bcg-changelog">
+    <thead><tr><th>When</th><th>Who</th><th>Action</th><th>Item</th><th>Details</th></tr></thead>
+    <tbody>
+    {{#each changelog as |e|}}
+      <tr>
+        <td>{{e.when}}</td>
+        <td>{{e.user}}</td>
+        <td><span class="bcg-cl-badge bcg-cl-{{e.action}}">{{e.actionLabel}}</span></td>
+        <td><b>{{e.itemName}}</b>{{#if e.itemType}}<br><span class="bcg-power-meta">{{e.itemType}}</span>{{/if}}</td>
+        <td>{{e.detail}}</td>
+      </tr>
+    {{/each}}
+    </tbody>
+  </table>
+  {{else}}
+  <p class="hint">Nothing recorded yet. Items added, removed, or edited on this mech will show up here.</p>
+  {{/if}}
+</section>

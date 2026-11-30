@@ -1,0 +1,45 @@
+<div class="bcg-item-sheet-root">
+  <div class="bcg-item-header" style="background:{{headerColor}};">{{headerLabel}}</div>
+  <div class="bcg-genre-power-sheet" autocomplete="off">
+  <div class="form-group full">
+    <label>Name</label>
+    <input type="text" name="name" value="{{item.name}}"/>
+  </div>
+  <div class="form-group">
+    <label>Type</label>
+    <select name="system.powerType">
+      {{#each powerTypeChoices as |c|}}
+      <option value="{{c.key}}" {{#if c.selected}}selected{{/if}}>{{c.label}}</option>
+      {{/each}}
+    </select>
+  </div>
+  <div class="form-group">
+    <label>Frequency</label>
+    <input type="text" name="system.frequency" value="{{item.system.frequency}}" placeholder="Once Per Test"/>
+  </div>
+  <div class="form-group full">
+    <label>Rulebook Page</label>
+    <input type="text" name="system.page" value="{{item.system.page}}" placeholder="e.g. 34"/>
+  </div>
+  <div class="form-group full">
+    <label>
+      <input type="checkbox" name="system.maimImmunity" {{#if item.system.maimImmunity}}checked{{/if}}/>
+      Adds Immunity to Maiming
+    </label>
+  </div>
+  {{#if item.system.maimImmunity}}
+  <div class="form-group full">
+    <label>Immunity Applies To</label>
+    <select name="system.maimImmunityScope">
+      {{#each maimScopeChoices as |c|}}
+      <option value="{{c.key}}" {{#if c.selected}}selected{{/if}}>{{c.label}}</option>
+      {{/each}}
+    </select>
+  </div>
+  {{/if}}
+  <div class="form-group full">
+    <label>Effect</label>
+    <prose-mirror name="system.effect" value="{{item.system.effect}}" toggled="false" editable="{{editable}}">{{{item.system.effect}}}</prose-mirror>
+  </div>
+</div>
+</div>

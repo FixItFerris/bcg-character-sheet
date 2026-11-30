@@ -1,0 +1,56 @@
+{
+  "id": "bcg-character-sheet",
+  "title": "BCG Character Sheet",
+  "description": "Battle Century G mech sheet & compendium for Foundry VTT",
+  "version": "3.59.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "authors": [
+    {
+      "name": "Wardenverse Productions [We're not a Real Company]",
+      "flags": {}
+    }
+  ],
+  "esmodules": [
+    "scripts/bcg-character-sheet.mjs"
+  ],
+  "styles": [
+    {
+      "src": "styles/sheet.css"
+    }
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json",
+      "flags": {}
+    }
+  ],
+  "documentTypes": {
+    "Item": {
+      "genre-power": {},
+      "special-power": {},
+      "boss-power": {},
+      "mech-upgrade": {},
+      "mech-weapon": {}
+    }
+  },
+  "packs": [
+    {
+      "name": "battle-century-g",
+      "label": "BCG System",
+      "path": "packs/battle-century-g",
+      "type": "Item",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "system": "gurps",
+      "flags": {}
+    }
+  ],
+  "flags": {}
+}

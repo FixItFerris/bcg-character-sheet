@@ -1,0 +1,8 @@
+{
+  "BCG.SheetName": "BCG Mech Sheet",
+  "TYPES.Item.bcg-character-sheet.genre-power": "Genre Power",
+  "TYPES.Item.bcg-character-sheet.special-power": "Special Power",
+  "TYPES.Item.bcg-character-sheet.boss-power": "Boss Ability",
+  "TYPES.Item.bcg-character-sheet.mech-upgrade": "Mech Upgrade",
+  "TYPES.Item.bcg-character-sheet.mech-weapon": "Mech Weapon"
+}

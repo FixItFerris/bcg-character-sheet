@@ -1,0 +1,67 @@
+<section data-tab-panel="weapons" class="bcg-tab">
+
+  <h2 class="bcg-cat-head"><span>Weapons <span class="bcg-slot-count">{{weaponItems.length}}</span></span><button type="button" class="bcg-compendium-btn" data-action="openCompendium" title="Open this module's compendium">&#128218;</button></h2>
+  <div class="bcg-genre-drop" data-weapon-drop="weapons">
+    {{#if weaponItems.length}}
+      <div class="bcg-power-cards">
+        {{#each weaponItems as |w|}}
+        <div class="bcg-power-card bcg-weapon-card bcg-weapon-cat-{{w.category}}" data-item-id="{{w.id}}">
+          <div class="bcg-power-card-head">
+            <b>{{w.displayName}}</b>
+            <span class="bcg-power-actions">
+              <a data-action="chatMechWeapon" data-item-id="{{w.id}}" title="Send to Chat">&#128172;</a>
+              <a data-action="editMechWeapon" data-item-id="{{w.id}}" title="Edit">&#9998;</a>
+              <a data-action="removeMechWeapon" data-item-id="{{w.id}}" class="del" title="Remove">&times;</a>
+            </span>
+          </div>
+          {{#if w.subName}}<div class="bcg-real-name">{{w.subName}}</div>{{/if}}
+          <div class="bcg-power-meta">{{#if w.categoryLabel}}<span class="bcg-power-badge">{{w.categoryLabel}}</span> {{/if}}<span class="bcg-nw">Range {{w.rangeLabel}}</span></div>
+          <div class="bcg-meta-line2">{{#if w.boostCost}}<span class="bcg-nw">Boost Cost: {{w.boostCost}} Energy</span>{{/if}}{{#if w.page}}<span class="bcg-pg">p.&nbsp;{{w.page}}</span>{{/if}}</div>
+          {{#if w.traitsOnly}}<div class="bcg-power-meta">{{w.traitsOnly}}</div>{{/if}}
+          <div class="bcg-inline-area">
+            <div class="bcg-inline-area-row">
+              <label>Area</label>
+              <select name="items.{{w.id}}.system.area">
+                {{#each w.areaOptions as |o|}}<option value="{{o.key}}" {{#if o.selected}}selected{{/if}}>{{o.label}}</option>{{/each}}
+              </select>
+            </div>
+            <div class="bcg-inline-checks">
+              <label class="bcg-inline-checkbox">
+                <input type="checkbox" name="items.{{w.id}}.system.grantedByPower" {{#if w.grantedByPower}}checked{{/if}}/>
+                Zero Cost
+              </label>
+              <label class="bcg-inline-checkbox">
+                <input type="checkbox" name="items.{{w.id}}.system.cannotBeMaimed" {{#if w.cannotBeMaimed}}checked{{/if}}/>
+                Cannot be Maimed
+              </label>
+              {{#if w.isBeam}}
+              <label class="bcg-inline-checkbox">
+                <input type="checkbox" data-action="toggleBoosted" data-item-id="{{w.id}}" {{#if w.boosted}}checked{{/if}}/>
+                Boosted
+              </label>
+              {{/if}}
+              {{#if w.oneShot}}
+              <label class="bcg-inline-checkbox">
+                <input type="checkbox" name="items.{{w.id}}.system.expended" {{#if w.expended}}checked{{/if}}/>
+                Expended
+              </label>
+              {{/if}}
+            </div>
+          </div>
+          <div class="bcg-card-btns">{{#if w.effect}}<button type="button" data-action="showEffect" data-item-id="{{w.id}}">Effect</button>{{/if}}<button type="button" data-action="renameItem" data-item-id="{{w.id}}">Flavor Name</button></div>
+        </div>
+        {{/each}}
+      </div>
+    {{else}}
+      <p class="hint">Drag Mech Weapon items here from the compendium.</p>
+    {{/if}}
+  </div>
+
+  {{#if hasLegacyWeapons}}
+  <div class="bcg-legacy-powers">
+    <h2>Legacy Weapons Found</h2>
+    <p class="hint">This mech still has weapons stored the old free-text way. Import them as real Mech Weapon items so they show up here and on the Combat tab (Category will need a manual pick afterward — the old data was a free-text range, not a category).</p>
+    <button type="button" data-action="migrateLegacyWeapons">Import Legacy Weapons</button>
+  </div>
+  {{/if}}
+</section>

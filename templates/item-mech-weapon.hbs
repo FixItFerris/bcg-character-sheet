@@ -1,0 +1,99 @@
+<div class="bcg-item-sheet-root">
+  <div class="bcg-item-header" style="background:{{headerColor}};">{{headerLabel}}</div>
+  <div class="bcg-genre-power-sheet" autocomplete="off">
+  <div class="form-group full">
+    <label>Name</label>
+    <input type="text" name="name" value="{{item.name}}"/>
+  </div>
+  <div class="form-group">
+    <label>Category</label>
+    <select name="system.category">
+      {{#each categoryChoices as |c|}}
+      <option value="{{c.key}}" {{#if c.selected}}selected{{/if}}>{{c.label}}</option>
+      {{/each}}
+    </select>
+  </div>
+  <div class="form-group">
+    <label>MP Cost</label>
+    <input type="number" name="system.mp" value="{{item.system.mp}}" min="0"/>
+  </div>
+  <div class="form-group">
+    <label>Minimum Range <span class="hint">(0 for most weapons; e.g. 5 for Powered Rifle)</span></label>
+    <input type="number" name="system.minRange" value="{{item.system.minRange}}" min="0"/>
+  </div>
+  <div class="form-group">
+    <label>Rulebook Page</label>
+    <input type="text" name="system.page" value="{{item.system.page}}" placeholder="e.g. 34"/>
+  </div>
+  {{#if isDefaultCategory}}
+  <div class="form-group">
+    <label>Max Range <span class="hint">(Default weapons have no range formula — set the maximum range here)</span></label>
+    <input type="number" name="system.maxRange" value="{{item.system.maxRange}}" min="0"/>
+  </div>
+  <div class="form-group">
+    <label>Default Weapon <span class="hint">(which built-in weapon this is — lets the import script skip it even if it's renamed)</span></label>
+    <select name="system.defaultKind">
+      {{#each defaultKindChoices as |c|}}
+      <option value="{{c.key}}" {{#if c.selected}}selected{{/if}}>{{c.label}}</option>
+      {{/each}}
+    </select>
+  </div>
+  {{/if}}
+  <div class="form-group full">
+    <label>Range Override <span class="hint">(optional — required for "Default", or to override the formula)</span></label>
+    <input type="text" name="system.rangeOverride" value="{{item.system.rangeOverride}}" placeholder="Leave blank to auto-calculate from Category"/>
+  </div>
+  <div class="form-group full">
+    <label>Keywords</label>
+    <div class="bcg-keyword-checks">
+      {{#each keywordChoices as |k|}}
+      <label class="bcg-keyword-check">
+        <input type="checkbox" name="system.keywords" value="{{k.key}}" {{#if k.checked}}checked{{/if}}/>
+        {{k.label}}
+      </label>
+      {{/each}}
+    </div>
+  </div>
+  {{#if showBlastBurstSize}}
+  <div class="form-group">
+    <label>Blast/Burst Size <span class="hint">(the "X" in Blast (X) or Burst (X))</span></label>
+    <input type="number" name="system.blastBurstSize" value="{{item.system.blastBurstSize}}" min="0"/>
+  </div>
+  {{/if}}
+  {{#if showLongRangeBase}}
+  <div class="form-group">
+    <label>Long Range Base <span class="hint">(optional — override the "1" in "1 + Systems"; e.g. 3 for an outlier weapon)</span></label>
+    <input type="number" name="system.longRangeBase" value="{{item.system.longRangeBase}}" placeholder="Leave blank to use the category's normal base" min="0"/>
+  </div>
+  {{/if}}
+  {{#if isBeam}}
+  <div class="form-group">
+    <label>Boost Cost <span class="hint">(optional — Energy cost to Boost this weapon)</span></label>
+    <input type="number" name="system.boostCost" value="{{item.system.boostCost}}" min="0"/>
+  </div>
+  <div class="form-group full">
+    <label>Keywords Gained When Boosting</label>
+    <div class="bcg-keyword-checks">
+      {{#each boostKeywordChoices as |k|}}
+      <label class="bcg-keyword-check">
+        <input type="checkbox" name="system.boostKeywords" value="{{k.key}}" {{#if k.checked}}checked{{/if}}/>
+        {{k.label}}
+      </label>
+      {{/each}}
+    </div>
+  </div>
+  <div class="form-group">
+    <label>Boost Range Bonus <span class="hint">(advanced — e.g. 5 for Powered Rifle; added to Max Range when Boosted)</span></label>
+    <input type="number" name="system.boostRangeBonus" value="{{item.system.boostRangeBonus}}" placeholder="Leave blank if Boosting doesn't change this weapon's range"/>
+  </div>
+  <div class="form-group">
+    <label>Boost Range Fixed <span class="hint">(advanced — e.g. 10 for Extending Blade; Max Range becomes exactly this when Boosted)</span></label>
+    <input type="number" name="system.boostRangeFixed" value="{{item.system.boostRangeFixed}}" placeholder="Leave blank unless Boosting sets a fixed range"/>
+  </div>
+  {{/if}}
+  <div class="form-group full">
+    <label>Effect</label>
+    <prose-mirror name="system.effect" value="{{item.system.effect}}" toggled="false" editable="{{editable}}">{{{item.system.effect}}}</prose-mirror>
+  </div>
+</div>
+</div>

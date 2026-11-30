@@ -1,0 +1,171 @@
+<section data-tab-panel="powers" class="bcg-tab">
+  <div class="bcg-res-panel gp">
+    <div class="bcg-res-num"><div class="lbl">Genre Points</div><div><b class="bcg-res-big {{#if gp.neg}}neg{{/if}}">{{gp.cur}}</b> <span class="muted">/ {{gp.max}}</span></div></div>
+    <div class="bcg-bubbles">{{#each gp.bubbles as |b|}}{{#if b.firstOver}}<span class="bcg-over-sep"></span>{{/if}}<span class="bcg-bubble {{#if b.on}}on{{/if}} {{#if b.over}}over{{/if}}"></span>{{/each}}{{#if gp.over}}<span class="bcg-overmark">+{{gp.overBy}} over max</span>{{/if}}</div>
+    <div class="bcg-resbtns"><button type="button" class="bcg-btn-blue" data-action="changeResource" data-resource="gp">Change</button><button type="button" class="bcg-btn-blue" data-action="resetResource" data-resource="gp">Reset GP</button></div>
+  </div>
+
+  <details class="bcg-fold bcg-extra" data-keep="extra">
+    <summary>{{extraName}} <span class="bcg-slot-count">{{extra.cur}} / {{extra.max}}</span></summary>
+    <div class="bcg-res-panel extra">
+      <div class="bcg-res-num"><div class="lbl">{{extraName}}</div><div><b class="bcg-res-big {{#if extra.neg}}neg{{/if}}">{{extra.cur}}</b> <span class="muted">/ {{extra.max}}</span></div></div>
+      <div class="bcg-bubbles">{{#each extra.bubbles as |b|}}{{#if b.firstOver}}<span class="bcg-over-sep"></span>{{/if}}<span class="bcg-bubble {{#if b.on}}on{{/if}} {{#if b.over}}over{{/if}}"></span>{{/each}}{{#if extra.over}}<span class="bcg-overmark">+{{extra.overBy}} over max</span>{{/if}}</div>
+      {{#if isGM}}
+      <div class="bcg-extra-max">
+        <label><input type="checkbox" name="info.extraMaxOpen" {{#if extra.editMax}}checked{{/if}}/> Change max '{{extraName}}' value</label>
+        {{#if extra.editMax}}<div class="bcg-extra-max-row"><label>New max <input type="number" name="info.extraMax" value="{{extra.max}}" min="0"/></label><span class="muted">Reset and the bubbles use this number</span></div>{{/if}}
+      </div>
+      {{/if}}
+      <div class="bcg-resbtns"><button type="button" class="bcg-btn-blue" data-action="changeResource" data-resource="extra">Change</button><button type="button" class="bcg-btn-blue" data-action="resetResource" data-resource="extra">Reset</button></div>
+    </div>
+  </details>
+
+  <h2 class="bcg-cat-head"><span>Default / Alternate Powers <span class="bcg-slot-count {{#if loadoutOver}}bad{{/if}}">{{loadout.length}} / {{loadoutMax}}</span></span><button type="button" class="bcg-compendium-btn" data-action="openCompendium" title="Open this module's compendium">&#128218;</button></h2>
+  <div class="bcg-genre-drop" data-genre-drop="loadout">
+    {{#if loadout.length}}
+      <div class="bcg-power-cards">
+        {{#each loadout as |p|}}
+        <div class="bcg-power-card bcg-power-{{p.category}}" data-item-id="{{p.id}}">
+          <div class="bcg-power-card-head">
+            <b>{{p.displayName}}</b>
+            <span class="bcg-power-actions">
+              <a data-action="chatGenrePower" data-item-id="{{p.id}}" title="Send to Chat">&#128172;</a>
+              <a data-action="editGenrePower" data-item-id="{{p.id}}" title="Edit">&#9998;</a>
+              <a data-action="removeGenrePower" data-item-id="{{p.id}}" class="del" title="Remove">&times;</a>
+            </span>
+          </div>
+          {{#if p.subName}}<div class="bcg-real-name">{{p.subName}}</div>{{/if}}
+          <div class="bcg-power-meta"><span class="bcg-power-badge">{{p.category}}</span> <span class="bcg-nw">{{p.powerType}}</span></div>
+          <div class="bcg-meta-line2">{{#if p.frequency}}<span class="bcg-nw">{{p.frequency}}</span>{{/if}}{{#if p.page}}<span class="bcg-pg">p.&nbsp;{{p.page}}</span>{{/if}}</div>
+          {{#if p.maimImmunity}}
+          <div class="bcg-inline-checks">
+            <label class="bcg-inline-checkbox">
+              <input type="checkbox" name="items.{{p.id}}.system.maimImmunityActive" {{#if p.maimImmunityActive}}checked{{/if}}/>
+              Maim Immunity Active ({{p.maimImmunityScopeLabel}})
+            </label>
+          </div>
+          {{/if}}
+          <button type="button" class="bcg-usepower-btn" data-action="usePower" data-item-id="{{p.id}}" data-section="loadout">Use Power</button>
+          <div class="bcg-card-btns">{{#if p.effect}}<button type="button" data-action="showEffect" data-item-id="{{p.id}}">Effect</button>{{/if}}<button type="button" data-action="renameItem" data-item-id="{{p.id}}">Flavor Name</button></div>
+        </div>
+        {{/each}}
+      </div>
+    {{else}}
+      <p class="hint">Drag Default or Alternate Genre Power items here from the compendium. Six loadout slots total — swap a Default for its Alternate any time by removing one and dragging the other in.</p>
+    {{/if}}
+  </div>
+
+  <h2 class="bcg-cat-head"><span>Genre Powers <span class="bcg-slot-count {{#if generalOver}}bad{{/if}}">{{general.length}} / {{generalMax}}</span></span><button type="button" class="bcg-compendium-btn" data-action="openCompendium" title="Open this module's compendium">&#128218;</button></h2>
+  <div class="bcg-genre-drop" data-genre-drop="general">
+    {{#if general.length}}
+      <div class="bcg-power-cards">
+        {{#each general as |p|}}
+        <div class="bcg-power-card bcg-power-{{p.category}}" data-item-id="{{p.id}}">
+          <div class="bcg-power-card-head">
+            <b>{{p.displayName}}</b>
+            <span class="bcg-power-actions">
+              <a data-action="chatGenrePower" data-item-id="{{p.id}}" title="Send to Chat">&#128172;</a>
+              <a data-action="editGenrePower" data-item-id="{{p.id}}" title="Edit">&#9998;</a>
+              <a data-action="removeGenrePower" data-item-id="{{p.id}}" class="del" title="Remove">&times;</a>
+            </span>
+          </div>
+          {{#if p.subName}}<div class="bcg-real-name">{{p.subName}}</div>{{/if}}
+          <div class="bcg-power-meta"><span class="bcg-power-badge">{{p.category}}</span> <span class="bcg-nw">{{p.powerType}}</span></div>
+          <div class="bcg-meta-line2">{{#if p.frequency}}<span class="bcg-nw">{{p.frequency}}</span>{{/if}}{{#if p.page}}<span class="bcg-pg">p.&nbsp;{{p.page}}</span>{{/if}}</div>
+          {{#if p.maimImmunity}}
+          <div class="bcg-inline-checks">
+            <label class="bcg-inline-checkbox">
+              <input type="checkbox" name="items.{{p.id}}.system.maimImmunityActive" {{#if p.maimImmunityActive}}checked{{/if}}/>
+              Maim Immunity Active ({{p.maimImmunityScopeLabel}})
+            </label>
+          </div>
+          {{/if}}
+          <button type="button" class="bcg-usepower-btn" data-action="usePower" data-item-id="{{p.id}}" data-section="general">Use Power</button>
+          <div class="bcg-card-btns">{{#if p.effect}}<button type="button" data-action="showEffect" data-item-id="{{p.id}}">Effect</button>{{/if}}<button type="button" data-action="renameItem" data-item-id="{{p.id}}">Flavor Name</button></div>
+        </div>
+        {{/each}}
+      </div>
+    {{else}}
+      <p class="hint">One Genre Power slot unlocks per Power Level ({{generalMax}} available now). Drag Genre Power items here from the compendium.</p>
+    {{/if}}
+  </div>
+
+  <h2 class="bcg-cat-head"><span>Special <span class="bcg-slot-count">{{special.length}}</span></span><button type="button" class="bcg-compendium-btn" data-action="openCompendium" title="Open this module's compendium">&#128218;</button></h2>
+  <div class="bcg-genre-drop" data-genre-drop="special">
+    {{#if special.length}}
+      <div class="bcg-power-cards">
+        {{#each special as |p|}}
+        <div class="bcg-power-card bcg-power-special" data-item-id="{{p.id}}">
+          <div class="bcg-power-card-head">
+            <b>{{p.displayName}}</b>
+            <span class="bcg-power-actions">
+              <a data-action="chatGenrePower" data-item-id="{{p.id}}" title="Send to Chat">&#128172;</a>
+              <a data-action="editGenrePower" data-item-id="{{p.id}}" title="Edit">&#9998;</a>
+              <a data-action="removeGenrePower" data-item-id="{{p.id}}" class="del" title="Remove">&times;</a>
+            </span>
+          </div>
+          {{#if p.subName}}<div class="bcg-real-name">{{p.subName}}</div>{{/if}}
+          <div class="bcg-power-meta"><span class="bcg-nw">{{p.powerType}}</span></div>
+          <div class="bcg-meta-line2">{{#if p.frequency}}<span class="bcg-nw">{{p.frequency}}</span>{{/if}}{{#if p.page}}<span class="bcg-pg">p.&nbsp;{{p.page}}</span>{{/if}}</div>
+          {{#if p.maimImmunity}}
+          <div class="bcg-inline-checks">
+            <label class="bcg-inline-checkbox">
+              <input type="checkbox" name="items.{{p.id}}.system.maimImmunityActive" {{#if p.maimImmunityActive}}checked{{/if}}/>
+              Maim Immunity Active ({{p.maimImmunityScopeLabel}})
+            </label>
+          </div>
+          {{/if}}
+          <button type="button" class="bcg-usepower-btn" data-action="usePower" data-item-id="{{p.id}}" data-section="special">Use Power</button>
+          <div class="bcg-card-btns">{{#if p.effect}}<button type="button" data-action="showEffect" data-item-id="{{p.id}}">Effect</button>{{/if}}<button type="button" data-action="renameItem" data-item-id="{{p.id}}">Flavor Name</button></div>
+        </div>
+        {{/each}}
+      </div>
+    {{else}}
+      <p class="hint">Drag Special Genre Power items here from the compendium.</p>
+    {{/if}}
+  </div>
+
+  <h2 class="bcg-cat-head"><span>Boss Abilities <span class="bcg-slot-count">{{boss.length}}</span></span><button type="button" class="bcg-compendium-btn" data-action="openCompendium" title="Open this module's compendium">&#128218;</button></h2>
+  <div class="bcg-genre-drop" data-genre-drop="boss">
+    {{#if boss.length}}
+      <div class="bcg-power-cards">
+        {{#each boss as |p|}}
+        <div class="bcg-power-card bcg-power-boss-{{p.category}}" data-item-id="{{p.id}}">
+          <div class="bcg-power-card-head">
+            <b>{{p.displayName}}</b>
+            <span class="bcg-power-actions">
+              <a data-action="chatGenrePower" data-item-id="{{p.id}}" title="Send to Chat">&#128172;</a>
+              <a data-action="editGenrePower" data-item-id="{{p.id}}" title="Edit">&#9998;</a>
+              <a data-action="removeGenrePower" data-item-id="{{p.id}}" class="del" title="Remove">&times;</a>
+            </span>
+          </div>
+          {{#if p.subName}}<div class="bcg-real-name">{{p.subName}}</div>{{/if}}
+          <div class="bcg-power-meta"><span class="bcg-power-badge">{{p.category}}</span> <span class="bcg-nw">{{p.powerType}}</span></div>
+          <div class="bcg-meta-line2">{{#if p.frequency}}<span class="bcg-nw">{{p.frequency}}</span>{{/if}}{{#if p.page}}<span class="bcg-pg">p.&nbsp;{{p.page}}</span>{{/if}}</div>
+          {{#if p.maimImmunity}}
+          <div class="bcg-inline-checks">
+            <label class="bcg-inline-checkbox">
+              <input type="checkbox" name="items.{{p.id}}.system.maimImmunityActive" {{#if p.maimImmunityActive}}checked{{/if}}/>
+              Maim Immunity Active ({{p.maimImmunityScopeLabel}})
+            </label>
+          </div>
+          {{/if}}
+          <button type="button" class="bcg-usepower-btn" data-action="usePower" data-item-id="{{p.id}}" data-section="boss">Use Power</button>
+          <div class="bcg-card-btns">{{#if p.effect}}<button type="button" data-action="showEffect" data-item-id="{{p.id}}">Effect</button>{{/if}}<button type="button" data-action="renameItem" data-item-id="{{p.id}}">Flavor Name</button></div>
+        </div>
+        {{/each}}
+      </div>
+    {{else}}
+      <p class="hint">Drag Boss Power / Capstone items here from the compendium.</p>
+    {{/if}}
+  </div>
+
+  {{#if hasLegacyPowers}}
+  <div class="bcg-legacy-powers">
+    <h2>Legacy Powers Found</h2>
+    <p class="hint">This mech still has powers stored the old free-text way. Import them as real Genre Power items so they work with the sections above (Alternates are detected by a trailing "(Alt)" in the name).</p>
+    <button type="button" data-action="migrateLegacyPowers">Import Legacy Powers</button>
+  </div>
+  {{/if}}
+
+</section>

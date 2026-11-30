@@ -1,0 +1,187 @@
+<section data-tab-panel="upgrades" class="bcg-tab">
+
+  <h2 class="bcg-cat-head"><span>Feature <span class="bcg-slot-count">{{feature.length}}</span></span><button type="button" class="bcg-compendium-btn" data-action="openCompendium" title="Open this module's compendium">&#128218;</button></h2>
+  <div class="bcg-genre-drop" data-upgrade-drop="feature">
+    {{#if feature.length}}
+      <div class="bcg-power-cards">
+        {{#each feature as |u|}}
+        <div class="bcg-power-card" data-item-id="{{u.id}}">
+          <div class="bcg-power-card-head">
+            <b>{{u.displayName}}</b>
+            <span class="bcg-power-actions">
+              <a data-action="chatMechUpgrade" data-item-id="{{u.id}}" title="Send to Chat">&#128172;</a>
+              <a data-action="editMechUpgrade" data-item-id="{{u.id}}" title="Edit">&#9998;</a>
+              <a data-action="removeMechUpgrade" data-item-id="{{u.id}}" class="del" title="Remove">&times;</a>
+            </span>
+          </div>
+          {{#if u.subName}}<div class="bcg-real-name">{{u.subName}}</div>{{/if}}
+          {{#if u.subcategoryLabel}}<div class="bcg-power-card-sub"><span class="bcg-power-badge">{{u.subcategoryLabel}}</span></div>{{/if}}
+          <div class="bcg-power-meta"><span class="bcg-nw">{{#if u.isDesignFlaw}}Refunds {{u.mp}} MP{{else}}{{u.mp}} MP{{/if}}</span>{{#if u.grantedByPower}} <span class="bcg-nw">(Zero Cost)</span>{{/if}}</div>
+          <div class="bcg-meta-line2">{{#if u.effectCost1}}<span class="bcg-nw">EC1: {{u.effectCost1}}{{#if u.effectCost2}} &middot; EC2: {{u.effectCost2}}{{/if}}</span>{{else}}{{#if u.effectCost2}}<span class="bcg-nw">EC2: {{u.effectCost2}}</span>{{/if}}{{/if}}{{#if u.page}}<span class="bcg-pg">p.&nbsp;{{u.page}}</span>{{/if}}</div>
+          <div class="bcg-inline-checks">
+            <label class="bcg-inline-checkbox">
+              <input type="checkbox" name="items.{{u.id}}.system.grantedByPower" {{#if u.grantedByPower}}checked{{/if}}/>
+              Zero Cost
+            </label>
+          </div>
+          {{#if u.maimImmunity}}
+          <div class="bcg-inline-checks">
+            <label class="bcg-inline-checkbox">
+              <input type="checkbox" name="items.{{u.id}}.system.maimImmunityActive" {{#if u.maimImmunityActive}}checked{{/if}}/>
+              Maim Immunity Active ({{u.maimImmunityScopeLabel}})
+            </label>
+          </div>
+          {{/if}}
+          <div class="bcg-card-btns">{{#if u.effect}}<button type="button" data-action="showEffect" data-item-id="{{u.id}}">Effect</button>{{/if}}<button type="button" data-action="renameItem" data-item-id="{{u.id}}">Flavor Name</button></div>
+        </div>
+        {{/each}}
+      </div>
+    {{else}}
+      <p class="hint">Drag Feature-category Mech Upgrade items here from the compendium.</p>
+    {{/if}}
+  </div>
+
+  <h2 class="bcg-cat-head"><span>Internal <span class="bcg-slot-count">{{internal.length}}</span></span><button type="button" class="bcg-compendium-btn" data-action="openCompendium" title="Open this module's compendium">&#128218;</button></h2>
+  <div class="bcg-genre-drop" data-upgrade-drop="internal">
+    {{#if internal.length}}
+      <div class="bcg-power-cards">
+        {{#each internal as |u|}}
+        <div class="bcg-power-card" data-item-id="{{u.id}}">
+          <div class="bcg-power-card-head">
+            <b>{{u.displayName}}</b>
+            <span class="bcg-power-actions">
+              <a data-action="chatMechUpgrade" data-item-id="{{u.id}}" title="Send to Chat">&#128172;</a>
+              <a data-action="editMechUpgrade" data-item-id="{{u.id}}" title="Edit">&#9998;</a>
+              <a data-action="removeMechUpgrade" data-item-id="{{u.id}}" class="del" title="Remove">&times;</a>
+            </span>
+          </div>
+          {{#if u.subName}}<div class="bcg-real-name">{{u.subName}}</div>{{/if}}
+          {{#if u.subcategoryLabel}}<div class="bcg-power-card-sub"><span class="bcg-power-badge">{{u.subcategoryLabel}}</span></div>{{/if}}
+          <div class="bcg-power-meta"><span class="bcg-nw">{{#if u.isDesignFlaw}}Refunds {{u.mp}} MP{{else}}{{u.mp}} MP{{/if}}</span>{{#if u.grantedByPower}} <span class="bcg-nw">(Zero Cost)</span>{{/if}}</div>
+          <div class="bcg-meta-line2">{{#if u.effectCost1}}<span class="bcg-nw">EC1: {{u.effectCost1}}{{#if u.effectCost2}} &middot; EC2: {{u.effectCost2}}{{/if}}</span>{{else}}{{#if u.effectCost2}}<span class="bcg-nw">EC2: {{u.effectCost2}}</span>{{/if}}{{/if}}{{#if u.page}}<span class="bcg-pg">p.&nbsp;{{u.page}}</span>{{/if}}</div>
+          <div class="bcg-inline-checks">
+            <label class="bcg-inline-checkbox">
+              <input type="checkbox" name="items.{{u.id}}.system.grantedByPower" {{#if u.grantedByPower}}checked{{/if}}/>
+              Zero Cost
+            </label>
+          </div>
+          {{#if u.maimImmunity}}
+          <div class="bcg-inline-checks">
+            <label class="bcg-inline-checkbox">
+              <input type="checkbox" name="items.{{u.id}}.system.maimImmunityActive" {{#if u.maimImmunityActive}}checked{{/if}}/>
+              Maim Immunity Active ({{u.maimImmunityScopeLabel}})
+            </label>
+          </div>
+          {{/if}}
+          <div class="bcg-card-btns">{{#if u.effect}}<button type="button" data-action="showEffect" data-item-id="{{u.id}}">Effect</button>{{/if}}<button type="button" data-action="renameItem" data-item-id="{{u.id}}">Flavor Name</button></div>
+        </div>
+        {{/each}}
+      </div>
+    {{else}}
+      <p class="hint">Drag Internal-category Mech Upgrade items here from the compendium.</p>
+    {{/if}}
+  </div>
+
+  <h2 class="bcg-cat-head"><span>External <span class="bcg-slot-count">{{external.length}}</span></span><button type="button" class="bcg-compendium-btn" data-action="openCompendium" title="Open this module's compendium">&#128218;</button></h2>
+  <div class="bcg-genre-drop" data-upgrade-drop="external">
+    {{#if external.length}}
+      <div class="bcg-power-cards">
+        {{#each external as |u|}}
+        <div class="bcg-power-card" data-item-id="{{u.id}}">
+          <div class="bcg-power-card-head">
+            <b>{{u.displayName}}</b>
+            <span class="bcg-power-actions">
+              <a data-action="chatMechUpgrade" data-item-id="{{u.id}}" title="Send to Chat">&#128172;</a>
+              <a data-action="editMechUpgrade" data-item-id="{{u.id}}" title="Edit">&#9998;</a>
+              <a data-action="removeMechUpgrade" data-item-id="{{u.id}}" class="del" title="Remove">&times;</a>
+            </span>
+          </div>
+          {{#if u.subName}}<div class="bcg-real-name">{{u.subName}}</div>{{/if}}
+          {{#if u.subcategoryLabel}}<div class="bcg-power-card-sub"><span class="bcg-power-badge">{{u.subcategoryLabel}}</span></div>{{/if}}
+          <div class="bcg-power-meta"><span class="bcg-nw">{{#if u.isDesignFlaw}}Refunds {{u.mp}} MP{{else}}{{u.mp}} MP{{/if}}</span>{{#if u.grantedByPower}} <span class="bcg-nw">(Zero Cost)</span>{{/if}}</div>
+          <div class="bcg-meta-line2">{{#if u.effectCost1}}<span class="bcg-nw">EC1: {{u.effectCost1}}{{#if u.effectCost2}} &middot; EC2: {{u.effectCost2}}{{/if}}</span>{{else}}{{#if u.effectCost2}}<span class="bcg-nw">EC2: {{u.effectCost2}}</span>{{/if}}{{/if}}{{#if u.page}}<span class="bcg-pg">p.&nbsp;{{u.page}}</span>{{/if}}</div>
+          <div class="bcg-inline-area">
+            <div class="bcg-inline-area-row">
+              <label>Area</label>
+              <select name="items.{{u.id}}.system.area">
+                {{#each u.areaOptions as |o|}}<option value="{{o.key}}" {{#if o.selected}}selected{{/if}}>{{o.label}}</option>{{/each}}
+              </select>
+            </div>
+            <div class="bcg-inline-checks">
+              <label class="bcg-inline-checkbox">
+                <input type="checkbox" name="items.{{u.id}}.system.grantedByPower" {{#if u.grantedByPower}}checked{{/if}}/>
+                Zero Cost
+              </label>
+              <label class="bcg-inline-checkbox">
+                <input type="checkbox" name="items.{{u.id}}.system.cannotBeMaimed" {{#if u.cannotBeMaimed}}checked{{/if}}/>
+                Cannot be Maimed
+              </label>
+            </div>
+          </div>
+          {{#if u.maimImmunity}}
+          <div class="bcg-inline-checks">
+            <label class="bcg-inline-checkbox">
+              <input type="checkbox" name="items.{{u.id}}.system.maimImmunityActive" {{#if u.maimImmunityActive}}checked{{/if}}/>
+              Maim Immunity Active ({{u.maimImmunityScopeLabel}})
+            </label>
+          </div>
+          {{/if}}
+          <div class="bcg-card-btns">{{#if u.effect}}<button type="button" data-action="showEffect" data-item-id="{{u.id}}">Effect</button>{{/if}}<button type="button" data-action="renameItem" data-item-id="{{u.id}}">Flavor Name</button></div>
+        </div>
+        {{/each}}
+      </div>
+    {{else}}
+      <p class="hint">Drag External-category Mech Upgrade items here from the compendium.</p>
+    {{/if}}
+  </div>
+
+  <h2 class="bcg-cat-head"><span>Separate <span class="bcg-slot-count">{{separate.length}}</span></span><button type="button" class="bcg-compendium-btn" data-action="openCompendium" title="Open this module's compendium">&#128218;</button></h2>
+  <div class="bcg-genre-drop" data-upgrade-drop="separate">
+    {{#if separate.length}}
+      <div class="bcg-power-cards">
+        {{#each separate as |u|}}
+        <div class="bcg-power-card" data-item-id="{{u.id}}">
+          <div class="bcg-power-card-head">
+            <b>{{u.displayName}}</b>
+            <span class="bcg-power-actions">
+              <a data-action="chatMechUpgrade" data-item-id="{{u.id}}" title="Send to Chat">&#128172;</a>
+              <a data-action="editMechUpgrade" data-item-id="{{u.id}}" title="Edit">&#9998;</a>
+              <a data-action="removeMechUpgrade" data-item-id="{{u.id}}" class="del" title="Remove">&times;</a>
+            </span>
+          </div>
+          {{#if u.subName}}<div class="bcg-real-name">{{u.subName}}</div>{{/if}}
+          {{#if u.subcategoryLabel}}<div class="bcg-power-card-sub"><span class="bcg-power-badge">{{u.subcategoryLabel}}</span></div>{{/if}}
+          <div class="bcg-power-meta"><span class="bcg-nw">{{#if u.isDesignFlaw}}Refunds {{u.mp}} MP{{else}}{{u.mp}} MP{{/if}}</span>{{#if u.grantedByPower}} <span class="bcg-nw">(Zero Cost)</span>{{/if}}</div>
+          <div class="bcg-meta-line2">{{#if u.effectCost1}}<span class="bcg-nw">EC1: {{u.effectCost1}}{{#if u.effectCost2}} &middot; EC2: {{u.effectCost2}}{{/if}}</span>{{else}}{{#if u.effectCost2}}<span class="bcg-nw">EC2: {{u.effectCost2}}</span>{{/if}}{{/if}}{{#if u.page}}<span class="bcg-pg">p.&nbsp;{{u.page}}</span>{{/if}}</div>
+          <div class="bcg-inline-checks">
+            <label class="bcg-inline-checkbox">
+              <input type="checkbox" name="items.{{u.id}}.system.grantedByPower" {{#if u.grantedByPower}}checked{{/if}}/>
+              Zero Cost
+            </label>
+          </div>
+          {{#if u.maimImmunity}}
+          <div class="bcg-inline-checks">
+            <label class="bcg-inline-checkbox">
+              <input type="checkbox" name="items.{{u.id}}.system.maimImmunityActive" {{#if u.maimImmunityActive}}checked{{/if}}/>
+              Maim Immunity Active ({{u.maimImmunityScopeLabel}})
+            </label>
+          </div>
+          {{/if}}
+          <div class="bcg-card-btns">{{#if u.effect}}<button type="button" data-action="showEffect" data-item-id="{{u.id}}">Effect</button>{{/if}}<button type="button" data-action="renameItem" data-item-id="{{u.id}}">Flavor Name</button></div>
+        </div>
+        {{/each}}
+      </div>
+    {{else}}
+      <p class="hint">Drag Separate-category Mech Upgrade items here from the compendium.</p>
+    {{/if}}
+  </div>
+
+  {{#if hasLegacyUpgrades}}
+  <div class="bcg-legacy-powers">
+    <h2>Legacy Upgrades Found</h2>
+    <p class="hint">This mech still has upgrades stored the old free-text way. Import them as real Mech Upgrade items so they work with the sections above (Subcategory will need a manual pick afterward for Internal/External ones since the old data doesn't map cleanly).</p>
+    <button type="button" data-action="migrateLegacyUpgrades">Import Legacy Upgrades</button>
+  </div>
+  {{/if}}
+
+</section>

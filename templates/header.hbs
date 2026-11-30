@@ -1,0 +1,28 @@
+<header class="bcg-header">
+  <div class="bcg-hdr">
+    <div class="bcg-portrait">
+      <img class="bcg-portrait-img" src="{{actor.img}}" alt=""/>
+    </div>
+    <div class="bcg-hdr-main">
+      <div class="bcg-hdr-title">
+        <span class="bcg-hdr-name">{{#if d.info.mechName}}{{d.info.mechName}}{{else}}{{actor.name}}{{/if}}</span>
+        {{#if d.info.concept}}<span class="bcg-hdr-concept">{{d.info.concept}}</span>{{/if}}
+      </div>
+      {{#if d.info.pilot}}<div class="bcg-hdr-pilot">Pilot <b>{{d.info.pilot}}</b></div>{{/if}}
+      {{#unless limitedView}}
+      <div class="bcg-hdr-chips">
+        <span class="bcg-chip"><span>Power Level</span><b>{{d.info.powerLevel}}</b></span>
+        <span class="bcg-chip {{#if calc.overBudget}}over{{/if}}"><span>MP Left</span><b>{{calc.remainingMP}}</b> <small>/ {{calc.maxMP}}</small></span>
+        <span class="bcg-chip gp"><span>Genre Points</span><b>{{gp.cur}}</b> <small>/ {{gp.max}}</small></span>
+        <span class="bcg-chip"><span>Defense</span><b>{{calc.defense}}</b></span>
+      </div>
+      {{/unless}}
+    </div>
+    {{#unless readOnly}}
+    <div class="bcg-hdr-btns">
+      <button type="button" data-action="rollInitiative" class="bcg-init-btn">Roll Initiative</button>
+      <button type="button" data-action="rollSpeedCheck" class="bcg-init-btn">Speed Check</button>
+    </div>
+    {{/unless}}
+  </div>
+</header>

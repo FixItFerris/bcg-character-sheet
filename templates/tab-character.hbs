@@ -1,0 +1,43 @@
+<section data-tab-panel="character" class="bcg-tab">
+  <h2>IDENTITY</h2>
+  <div class="bcg-identity">
+    <div class="bcg-identity-portrait">
+      <img class="bcg-identity-img" src="{{actor.img}}" alt=""/>
+      {{#unless readOnly}}<button type="button" data-action="onEditImage" data-edit="img">Change Portrait</button>{{/unless}}
+    </div>
+    <div class="bcg-identity-fields">
+      <label>Mech Name <input type="text" name="info.mechName" value="{{d.info.mechName}}"/></label>
+      <label>Concept <input type="text" name="info.concept" value="{{d.info.concept}}"/></label>
+      <label>Pilot <input type="text" name="info.pilot" value="{{d.info.pilot}}"/></label>
+      <label class="bcg-pl">Power Level <input type="number" name="info.powerLevel" value="{{d.info.powerLevel}}" min="0"/></label>
+      <div class="bcg-mp-chips">
+        <span class="bcg-mchip {{#if calc.overBudget}}over{{/if}}"><span>MP Spent</span><b>{{calc.spentMP}}</b></span>
+        <span class="bcg-mchip"><span>Max MP</span><b>{{calc.maxMP}}</b></span>
+        <span class="bcg-mchip {{#if calc.overBudget}}over{{/if}}"><span>MP Left</span><b>{{calc.remainingMP}}</b></span>
+        <span class="bcg-mchip"><span>GP Starting</span><b>{{calc.genreStarting}}</b></span>
+      </div>
+    </div>
+  </div>
+
+  <h2>STATS</h2>
+  <div class="bcg-srows">
+    <div class="bcg-sgrid bcg-shead"><span title="Halve (round down)">&frac12;</span><span>Stat</span><span>Value</span><span>Bonus</span><span>Total</span><span>MP Cost</span></div>
+    {{#each calc.statRows as |s|}}
+    <div class="bcg-sgrid bcg-srow">
+      <input type="checkbox" name="stats.{{s.key}}.halved" {{#if s.halved}}checked{{/if}} title="Halve the Total (round down)" aria-label="Halve {{s.label}}"/>
+      <b>{{s.label}}</b>
+      <span class="bcg-step"><button type="button" class="bcg-mini" data-action="stepStat" data-key="{{s.key}}" data-field="v" data-delta="-1" title="-1">&minus;</button><input type="number" class="bcg-stat-input" name="stats.{{s.key}}.v" value="{{s.value}}" min="0"/><button type="button" class="bcg-mini" data-action="stepStat" data-key="{{s.key}}" data-field="v" data-delta="1" title="+1">+</button></span>
+      <span class="bcg-step"><button type="button" class="bcg-mini" data-action="stepStat" data-key="{{s.key}}" data-field="b" data-delta="-1" title="-1">&minus;</button><input type="number" class="bcg-stat-input" name="stats.{{s.key}}.b" value="{{s.bonus}}"/><button type="button" class="bcg-mini" data-action="stepStat" data-key="{{s.key}}" data-field="b" data-delta="1" title="+1">+</button></span>
+      <b class="acc">{{s.total}}</b>
+      <b class="acc">{{s.cost}}</b>
+    </div>
+    {{/each}}
+  </div>
+  <p class="hint bcg-hint-lines">
+    <span><b>&frac12;</b> halves a stat's Total (rounded down) for temporary effects. It doesn't change Value, Bonus or MP Cost.</span>
+    <span><b>Bonus</b> is a flat modifier that costs no MP.</span>
+    <span><b>MP Cost is triangular:</b> 0, 1, 3, 6, 10, 15, 21, 28, 36, 45, 55.</span>
+    <span><b>Defense</b> = Guard + 5 = <b class="acc">{{calc.defense}}</b></span>
+    <span><b>Max MP</b> = 100 + (Power Level &times; 30) = <b class="acc">{{calc.maxMP}}</b></span>
+  </p>
+</section>
