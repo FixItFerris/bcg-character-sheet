@@ -70,3 +70,7 @@ No other modules are required.
 ## AI disclosure
 
 This module's code was written with substantial assistance from Anthropic's Claude, an AI model. The maintainers directed the design, decided what went in, and tested every release in Foundry VTT before publishing it. As with any community module, please report bugs on the GitHub issues page and back up your world before updating.
+
+## Ownership & Compatiblity disclosure
+
+This module is fan-made based on the Battle Century G Remastered v1.84. This also includes additions from the Astral Reach Errata by Hypera. Compendium is currently configured to work with the GURPS Game Aid by Nose66.
